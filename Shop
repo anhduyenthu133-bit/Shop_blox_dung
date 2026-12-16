@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b0d">
+<title>ROBLOX VIP STORE</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#100b0d;--card:#1c1518;--red:#ff263f;--muted:#aaa}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{background:#160e11;border-bottom:1px solid #482027;padding:16px;position:sticky;top:0;z-index:5}
+.nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:20px;font-weight:900;color:white}
+.logo span{color:var(--red)}
+.nav button,.btn{background:var(--red);border:0;color:white;padding:11px 15px;border-radius:8px;font-weight:bold}
+main{max-width:1100px;margin:auto;padding:18px}
+.hero{padding:38px 20px;text-align:center;border-radius:16px;background:linear-gradient(130deg,#321017,#140d11 65%,#5b101d);border:1px solid #64212c}
+.hero h1{font-size:34px;margin:5px}
+.hero h1 span{color:var(--red)}
+.hero p{color:#ddd}
+.tag{display:inline-block;color:#ff697b;border:1px solid #9b2839;padding:6px 12px;border-radius:30px;font-size:12px}
+.search{width:100%;padding:14px;margin:20px 0;background:#21191c;border:1px solid #4a3036;border-radius:9px;color:white}
+h2{font-size:21px}
+.categories{display:flex;gap:9px;overflow-x:auto;padding-bottom:12px}
+.categories button{white-space:nowrap;border:1px solid #59303a;background:#21171b;color:white;padding:10px 14px;border-radius:25px}
+.categories button.active{background:var(--red);border-color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.product{background:var(--card);border:1px solid #38252a;border-radius:12px;overflow:hidden}
+.product img{width:100%;height:145px;object-fit:cover;background:#302025}
+.info{padding:12px}
+.info h3{font-size:15px;margin:5px 0}
+.info p{font-size:12px;color:#bbb;min-height:30px}
+.price{color:#ff5669;font-weight:bold;margin:10px 0}
+.small{font-size:12px;color:#aaa}
+.actions{display:flex;gap:7px}
+.actions button{flex:1;padding:10px 5px;border:0;border-radius:7px;font-size:12px;font-weight:bold}
+.add{background:var(--red);color:white}
+.detail{background:#38242a;color:white}
+section{margin:25px 0}
+footer{text-align:center;padding:30px 15px;color:#999;border-top:1px solid #38252a;margin-top:40px}
+.overlay{display:none;position:fixed;inset:0;background:#000b;z-index:10;overflow:auto;padding:15px}
+.panel{background:#1c1518;border:1px solid #63303a;border-radius:14px;max-width:600px;margin:25px auto;padding:18px}
+.panel h2{margin-top:0}
+.close{float:right;background:#39242a;color:white;border:0;border-radius:6px;padding:8px}
+.field{width:100%;margin:7px 0 13px;padding:12px;background:#100b0d;color:white;border:1px solid #54303a;border-radius:7px}
+label{font-size:13px;color:#ddd}
+.cart-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #493039}
+.cart-row button,.delete{background:#67202b;color:white;border:0;padding:7px;border-radius:6px}
+.admin-item{padding:12px 0;border-bottom:1px solid #493039}
+.admin-item button{margin:5px 4px 0 0}
+.empty{text-align:center;color:#aaa;padding:30px}
+.notice{font-size:12px;color:#aaa;line-height:1.6}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{font-size:27px}.product img{height:125px}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="nav">
+  <div class="logo">ROBLOX <span>VIP STORE</span></div>
+  <div>
+   <button onclick="openCart()">🛒 Giỏ (<span id="cartCount">0</span>)</button>
+   <button onclick="openAdmin()">⚙️ Admin</button>
+  </div>
+ </div>
+</header>
+
+<main>
+ <div class="hero">
+  <span class="tag">GAMING STORE • CREATIVE WORLD</span>
+  <h1>ROBLOX <span>VIP STORE</span></h1>
+  <p>Khám phá thế giới sáng tạo Roblox của bạn!</p>
+  <button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">KHÁM PHÁ NGAY</button>
+ </div>
+
+ <section id="products">
+  <h2>🔥 SẢN PHẨM CỦA SHOP</h2>
+  <input class="search" id="search" placeholder="🔎 Tìm kiếm sản phẩm..." oninput="renderProducts()">
+  <div class="categories" id="categories"></div>
+  <div class="grid" id="productGrid"></div>
+ </section>
+
+ <section>
+  <h2>⭐ VỀ CHÚNG TÔI</h2>
+  <div class="product info">
+   <h3>ROBLOX VIP STORE</h3>
+   <p>Shop giới thiệu sản phẩm sáng tạo do người bán tự thiết kế, như avatar, mô hình, giao diện và bản đồ Roblox.</p>
+   <p>Không kinh doanh tài khoản, mật khẩu hoặc vật phẩm không được phép chuyển nhượng.</p>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="logo">ROBLOX <span>VIP STORE</span></div>
+ <p>© 2026 ROBLOX VIP STORE</p>
+ <p>Website giới thiệu sản phẩm sáng tạo độc lập, không thuộc Roblox Corporation.</p>
+</footer>
+
+<!-- GIỎ HÀNG -->
+<div class="overlay" id="cartOverlay">
+ <div class="panel">
+  <button class="close" onclick="closePanel('cartOverlay')">Đóng ✕</button>
+  <h2>🛒 GIỎ HÀNG</h2>
+  <div id="cartItems"></div>
+  <h3 id="total">Tổng: 0đ</h3>
+  <p class="notice">Đây là giỏ hàng mẫu, chưa tích hợp thanh toán trực tuyến.</p>
+  <button class="btn" onclick="sendOrder()">Gửi yêu cầu đặt hàng</button>
+ </div>
+</div>
+
+<!-- QUẢN TRỊ -->
+<div class="overlay" id="adminOverlay">
+ <div class="panel">
+  <button class="close" onclick="closePanel('adminOverlay')">Đóng ✕</button>
+  <h2>⚙️ QUẢN TRỊ SHOP</h2>
+  <div id="loginArea">
+   <label>Mã PIN quản trị demo</label>
+   <input class="field" id="pin" type="password" placeholder="Nhập mã PIN">
+   <button class="btn" onclick="login()">Đăng nhập</button>
+  </div>
+  <div id="adminArea" style="display:none">
+   <h3>Thêm / sửa sản phẩm</h3>
+   <input type="hidden" id="editId">
+   <label>Tên sản phẩm</label>
+   <input class="field" id="pName" placeholder="Ví dụ: Thiết kế avatar">
+   <label>Danh mục</label>
+   <select class="field" id="pCategory">
+    <option>Avatar</option>
+    <option>Thiết kế Map</option>
+    <option>Giao diện</option>
+    <option>Vật phẩm sáng tạo</option>
+   </select>
+   <label>Giá (VNĐ)</label>
+   <input class="field" id="pPrice" type="number" min="0" placeholder="50000">
+   <label>Link ảnh sản phẩm</label>
+   <input class="field" id="pImage" placeholder="https://...">
+   <label>Mô tả</label>
+   <textarea class="field" id="pDesc" rows="3" placeholder="Mô tả sản phẩm..."></textarea>
+   <button class="btn" onclick="saveProduct()">Lưu sản phẩm</button>
+   <button class="detail" style="padding:11px;border:0;border-radius:7px" onclick="resetForm()">Làm mới</button>
+   <h3>Danh sách sản phẩm</h3>
+   <div id="adminList"></div>
+   <button class="delete" onclick="logout()">Đăng xuất</button>
+  </div>
+  <p class="notice">Lưu ý: Quản trị ở đây chỉ là bản demo trên trình duyệt. PIN và dữ liệu không được bảo vệ như hệ thống máy chủ thật.</p>
+ </div>
+</div>
+
+<script>
+const defaultProducts=[
+ {id:1,name:"Thiết kế Avatar Roblox",category:"Avatar",price:30000,image:"https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=600",desc:"Thiết kế ý tưởng avatar theo yêu cầu."},
+ {id:2,name:"Thiết kế Map Roblox",category:"Thiết kế Map",price:80000,image:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600",desc:"Thiết kế bản đồ game theo ý tưởng."},
+ {id:3,name:"Thiết kế giao diện UI",category:"Giao diện",price:50000,image:"https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600",desc:"Thiết kế giao diện trò chơi."},
+ {id:4,name:"Mô hình 3D sáng tạo",category:"Vật phẩm sáng tạo",price:40000,image:"https://images.unsplash.com/photo-1614728263952-84ea256f9679?w=600",desc:"Mô hình 3D do shop tự sáng tạo."}
+];
+
+let products=JSON.parse(localStorage.getItem("rv_products")||"null")||defaultProducts;
+let cart=JSON.parse(localStorage.getItem("rv_cart")||"[]");
+let category="Tất cả";
+let loggedIn=false;
+
+function save(){
+ localStorage.setItem("rv_products",JSON.stringify(products));
+ localStorage.setItem("rv_cart",JSON.stringify(cart));
+}
+function money(n){return Number(n).toLocaleString("vi-VN")+"đ"}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function renderCategories(){
+ let cats=["Tất cả",...new Set(products.map(p=>p.category))];
+ document.getElementById("categories").innerHTML=cats.map(c=>
+ `<button class="${c===category?'active':''}" onclick="setCategory('${safe(c)}')">${safe(c)}</button>`
+ ).join("");
+}
+function setCategory(c){category=c;renderProducts()}
+function renderProducts(){
+ renderCategories();
+ let q=document.getElementById("search").value.toLowerCase();
+ let list=products.filter(p=>(category==="Tất cả"||p.category===category)&&
+ (p.name+" "+p.desc+" "+p.category).toLowerCase().includes(q));
+ document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`
+ <article class="product">
+  <img src="${safe(p.image)}" alt="${safe(p.name)}" onerror="this.src='https://placehold.co/600x400/211519/ffffff?text=ROBLOX+STORE'">
+  <div class="info">
+   <span class="small">${safe(p.category)}</span>
+   <h3>${safe(p.name)}</h3>
+   <p>${safe(p.desc)}</p>
+   <div class="price">${money(p.price)}</div>
+   <div class="actions">
+    <button class="add" onclick="addCart(${p.id})">Thêm giỏ</button>
+   </div>
+  </div>
+ </article>`).join(""):'<div class="empty">Không tìm thấy sản phẩm.</div>';
+}
+function addCart(id){
+ let p=products.find(x=>x.id===id);if(!p)return;
+ let item=cart.find(x=>x.id===id);
+ if(item)item.qty++;else cart.push({id:p.id,qty:1});
+ save();updateCart();alert("Đã thêm vào giỏ hàng!");
+}
+function updateCart(){
+ document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+}
+function openCart(){
+ renderCart();document.getElementById("cartOverlay").style.display="block";
+}
+function renderCart(){
+ let html=cart.map(item=>{
+ let p=products.find(x=>x.id===item.id);if(!p)return "";
+ return `<div class="cart-row">
+ <div><b>${safe(p.name)}</b><br><span class="small">${money(p.price)} × ${item.qty}</span></div>
+ <div><button onclick="changeQty(${p.id},-1)">−</button>
+ <button onclick="changeQty(${p.id},1)">+</button>
+ <button onclick="removeCart(${p.id})">Xóa</button></div>
+ </div>`;
+ }).join("");
+ document.getElementById("cartItems").innerHTML=html||'<div class="empty">Giỏ hàng đang trống.</div>';
+ let total=cart.reduce((s,x)=>{let p=products.find(p=>p.id===x.id);return s+(p?p.price*x.qty:0)},0);
+ document.getElementById("total").textContent="Tổng: "+money(total);
+}
+function changeQty(id,n){
+ let x=cart.find(x=>x.id===id);if(!x)return;
+ x.qty+=n;if(x.qty<=0)cart=cart.filter(y=>y.id!==id);
+ save();renderCart();updateCart();
+}
+function removeCart(id){cart=cart.filter(x=>x.id!==id);save();renderCart();updateCart()}
+function sendOrder(){
+ if(!cart.length){alert("Giỏ hàng đang trống!");return}
+ let lines=cart.map(x=>{
+ let p=products.find(p=>p.id===x.id);
+ return p?p.name+" x "+x.qty:"";
+ }).filter(Boolean);
+ let msg="Yêu cầu đặt hàng ROBLOX VIP STORE:\n"+lines.join("\n");
+ if(navigator.share){
+  navigator.share({title:"Đơn hàng ROBLOX VIP STORE",text:msg}).catch(()=>{});
+ }else if(navigator.clipboard){
+  navigator.clipboard.writeText(msg).then(()=>alert("Đã sao chép nội dung đơn hàng."));
+ }else alert(msg);
+}
+
+function openAdmin(){
+ document.getElementById("adminOverlay").style.display="block";
+}
+function login(){
+ if(document.getElementById("pin").value==="1234"){
+  loggedIn=true;
+  document.getElementById("loginArea").style.display="none";
+  document.getElementById("adminArea").style.display="block";
+  renderAdmin();
+ }else alert("Mã PIN không đúng!");
+}
+function logout(){
+ loggedIn=false;
+ document.getElementById("loginArea").style.display="block";
+ document.getElementById("adminArea").style.display="none";
+ document.getElementById("pin").value="";
+}
+function saveProduct(){
+ if(!loggedIn)return;
+ let name=document.getElementById("pName").value.trim();
+ let price=Number(document.getElementById("pPrice").value);
+ let desc=document.getElementById("pDesc").value.trim();
+ let image=document.getElementById("pImage").value.trim();
+ let cat=document.getElementById("pCategory").value;
+ let edit=document.getElementById("editId").value;
+ if(!name||!desc||!Number.isFinite(price)||price<0){
+  alert("Vui lòng nhập tên, mô tả và giá hợp lệ.");return;
+ }
+ if(image&&!/^https?:\/\//i.test(image)){
+  alert("Link ảnh phải bắt đầu bằng http:// hoặc https://");return;
+ }
+ if(edit){
+  let p=products.find(x=>x.id===Number(edit));
+  if(p)Object.assign(p,{name,price,desc,image,category:cat});
+ }else{
+  products.push({id:Date.now(),name,price,desc,image,category:cat});
+ }
+ save();resetForm();renderProducts();renderAdmin();
+ alert("Đã lưu sản phẩm!");
+}
+function editProduct(id){
+ let p=products.find(x=>x.id===id);if(!p)return;
+ document.getElementById("editId").value=p.id;
+ document.getElementById("pName").value=p.name;
+ document.getElementById("pPrice").value=p.price;
+ document.getElementById("pDesc").value=p.desc;
+ document.getElementById("pImage").value=p.image;
+ document.getElementById("pCategory").value=p.category;
+ window.scrollTo(0,0);
+}
+function deleteProduct(id){
+ if(!confirm("Bạn có chắc muốn xóa sản phẩm này?"))return;
+ products=products.filter(p=>p.id!==id);
+ cart=cart.filter(x=>x.id!==id);
+ save();renderProducts();renderAdmin();updateCart();
+}
+function resetForm(){
+ ["editId","pName","pPrice","pImage","pDesc"].forEach(id=>document.getElementById(id).value="");
+}
+function renderAdmin(){
+ if(!loggedIn)return;
+ document.getElementById("adminList").innerHTML=products.map(p=>`
+ <div class="admin-item">
+ <b>${safe(p.name)}</b> — ${money(p.price)}
+ <br><button class="detail" onclick="editProduct(${p.id})">Sửa</button>
+ <button class="delete" onclick="deleteProduct(${p.id})">Xóa</button>
+ </div>`).join("")||"Chưa có sản phẩm.";
+}
+function closePanel(id){document.getElementById(id).style.display="none"}
+
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
